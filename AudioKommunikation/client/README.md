@@ -23,7 +23,8 @@ selben Ordner wie `audio.py` liegen.
 
 ## 3. Aufgaben
 
-Die Aufgaben für Woche 1 stehen in `Woche_1_Senden.ipynb`, einfach in Jupyter öffnen.
+Die Aufgaben stehen in `Woche_1_Senden.ipynb` und `Woche_2_Empfangen.ipynb`, einfach in
+Jupyter öffnen.
 Für eigene Versuche könnt ihr auch ein neues Notebook anlegen:
 
 ## 4. Erste Zelle
@@ -60,6 +61,7 @@ audio.plot_spectrogram(samples, fmax=5000)
 | `audio.samplerate()` | Samples pro Sekunde (meist 48000) |
 | `audio.send(samples)` | Samples (Werte von -1 bis 1) über den Lautsprecher abspielen |
 | `audio.receive(ms)` | ab jetzt `ms` Millisekunden aufnehmen, gibt ein numpy-Array zurück |
+| `audio.send_and_receive(samples)` | Aufnahme starten, Samples abspielen, Aufnahme zurückgeben (1 s länger als die Sendung) |
 | `audio.plot(samples, start_ms=…, end_ms=…)` | Signal über der Zeit, optional nur ein Ausschnitt |
 | `audio.plot_spectrum(samples, fmax=…, db=False)` | welche Frequenzen wie stark vorkommen (oben) und mit welcher Phase (unten) |
 | `audio.plot_spectrogram(samples, fmax=…)` | Frequenzen über der Zeit |
@@ -67,7 +69,8 @@ audio.plot_spectrogram(samples, fmax=5000)
 | `audio.plot_amplitude_phase(signal)` | Amplitude und Phase des Drehzeigers über der Zeit |
 | `audio.plot_iq(signal, symbol_ms=…)` | IQ-Diagramm: jedes Sample in der komplexen Ebene, Farbe = Zeit; nimmt auch komplexe Werte |
 
-Senden und gleichzeitig aufnehmen (zum Testen der eigenen Übertragung):
+Senden und gleichzeitig aufnehmen geht am einfachsten mit `audio.send_and_receive(ton)`.
+Von Hand, z.B. um die Aufnahmelänge selbst zu wählen:
 
 ```python
 import threading

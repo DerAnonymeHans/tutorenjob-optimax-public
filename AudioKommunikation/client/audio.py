@@ -70,6 +70,33 @@ def receive(ms):
     return np.array(_request(f"/receive?ms={ms}")["samples"])
 
 
+def send_and_receive(samples, extra_ms=1000):
+    """Startet eine Aufnahme, spielt dann die Samples ab und gibt die Aufnahme
+    zurück. Sie ist extra_ms länger als die Sendung, damit das Signal trotz
+    Verzögerung ganz hineinpasst. Wo genau es in der Aufnahme liegt, weiß man
+    vorher nicht."""
+    import threading
+    import time
+
+    ms = len(samples) * 1000 / samplerate() + extra_ms
+    result = {}
+
+    def record():
+        try:
+            result["samples"] = receive(ms)
+        except Exception as e:  # Fehler im Thread an den Aufrufer weitergeben
+            result["error"] = e
+
+    thread = threading.Thread(target=record)
+    thread.start()
+    time.sleep(0.2)  # damit die Aufnahme sicher vor der Sendung beginnt
+    send(samples)
+    thread.join()
+    if "error" in result:
+        raise result["error"]
+    return result["samples"]
+
+
 # ---------------------------------------------------------------------- Plotten
 
 def _rate(rate):
